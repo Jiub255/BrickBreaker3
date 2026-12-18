@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ccxvm41dbojgj"]
+
+[ext_resource type="Script" uid="uid://r5gmg2nk6aci" path="res://Game.cs" id="1_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://b0vgfet5isfa6" path="res://ui/hud.tscn" id="2_e2o6t"]
+
+[node name="Game" type="Node" unique_id=1765175988]
+script = ExtResource("1_e2o6t")
+
+[node name="HUD" parent="." unique_id=23345844 instance=ExtResource("2_e2o6t")]
+unique_name_in_owner = true

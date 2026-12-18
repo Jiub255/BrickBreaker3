@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c453b1ey1g57g"]
+
+[ext_resource type="Script" uid="uid://dgajlsfbmxyiu" path="res://bricks/Brick.cs" id="1_5p85m"]
+[ext_resource type="Texture2D" uid="uid://cn4shrtbyew73" path="res://assets/visual/square-512.png" id="2_mt0q5"]
+[ext_resource type="Texture2D" uid="uid://b3we1efn15ku1" path="res://assets/visual/circle512.png" id="3_b47j2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5hu3m"]
+size = Vector2(122, 42)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j1vhn"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(30, 10, 1)
+spread = 180.0
+initial_velocity_min = 230.76999
+initial_velocity_max = 273.5
+gravity = Vector3(0, 0, 0)
+scale_min = 0.01
+scale_max = 0.02
+color = Color(0.62367606, 0.10800443, 0.20772564, 1)
+
+[node name="Brick" type="StaticBody2D" unique_id=1408547302]
+script = ExtResource("1_5p85m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775389356]
+shape = SubResource("RectangleShape2D_5hu3m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=927799292]
+self_modulate = Color(0.7309137, 0.49743795, 0.39256278, 1)
+scale = Vector2(0.23828125, 0.08203127)
+texture = ExtResource("2_mt0q5")
+
+[node name="Explosion" type="GPUParticles2D" parent="." unique_id=1832965923]
+unique_name_in_owner = true
+emitting = false
+amount = 15
+texture = ExtResource("3_b47j2")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_j1vhn")
